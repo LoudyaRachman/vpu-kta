@@ -1,0 +1,450 @@
+/* -----------------------------------------
+   Tokens
+----------------------------------------- */
+
+:root {
+  --navy-deep: #12275c;
+  --navy: #1b3f8b;
+  --navy-hover: #153271;
+  --blue-soft: #566e9e;
+  --blue-mist: #788caf;
+  --bg-page: #f7f9fd;
+  --bg-card-tint: #eef2fb;
+  --white: #ffffff;
+
+  --success: #1f7a3e;
+  --success-bg: #eaf7ee;
+  --success-border: #c7e8d2;
+
+  --font-display: "Oswald", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --radius-lg: 20px;
+  --radius-md: 12px;
+}
+
+/* -----------------------------------------
+   Global
+----------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--navy);
+  color: var(--white);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-page);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 100vh;
+  padding: clamp(16px, 5vw, 30px);
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* -----------------------------------------
+   Card
+----------------------------------------- */
+
+.card {
+  position: relative;
+
+  width: 100%;
+  max-width: 430px;
+
+  background: var(--white);
+
+  border-radius: var(--radius-lg);
+
+  box-shadow:
+    0 10px 30px rgba(18, 39, 92, 0.08),
+    0 20px 60px rgba(18, 39, 92, 0.12);
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Optional Watermark */
+
+.card__watermark {
+  position: absolute;
+  inset: auto auto -0.18em -0.05em;
+
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(90px, 32vw, 150px);
+  line-height: 1;
+
+  color: var(--bg-card-tint);
+
+  letter-spacing: -4px;
+
+  user-select: none;
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+/* Top Stripe */
+
+.card__stripes {
+  height: 6px;
+
+  background: repeating-linear-gradient(
+    90deg,
+    var(--navy) 0 28px,
+    var(--white) 28px 34px
+  );
+
+  position: relative;
+  z-index: 1;
+}
+
+.card__inner {
+  position: relative;
+  z-index: 1;
+
+  text-align: center;
+
+  padding: clamp(28px, 8vw, 42px) clamp(24px, 7vw, 40px) clamp(34px, 8vw, 42px);
+}
+
+/* -----------------------------------------
+   Logo
+----------------------------------------- */
+
+.logo {
+  width: clamp(96px, 26vw, 120px);
+
+  margin: 0 auto 24px;
+
+  transition: transform 0.25s ease;
+}
+
+.logo:hover {
+  transform: scale(1.03);
+}
+
+/* -----------------------------------------
+   Typography
+----------------------------------------- */
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+
+  color: var(--blue-mist);
+
+  margin-bottom: 8px;
+}
+
+.title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+
+  line-height: 0.98;
+
+  margin-bottom: 12px;
+}
+
+.title__line {
+  display: block;
+}
+
+.title__line--strong {
+  font-size: clamp(34px, 9vw, 46px);
+  font-weight: 700;
+
+  color: var(--navy-deep);
+}
+
+.title__line--soft {
+  margin-top: 2px;
+
+  font-size: clamp(20px, 5.4vw, 26px);
+  font-weight: 500;
+
+  letter-spacing: 3px;
+
+  color: var(--blue-soft);
+}
+
+.subtitle {
+  color: var(--blue-mist);
+
+  font-size: clamp(13px, 3.6vw, 15px);
+
+  margin-bottom: 28px;
+}
+
+/* -----------------------------------------
+   Status
+----------------------------------------- */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  background: var(--success-bg);
+  color: var(--success);
+
+  border: 1px solid var(--success-border);
+
+  border-radius: 999px;
+
+  padding: 11px 20px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  margin-bottom: 30px;
+}
+
+.status__dot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 18px;
+  height: 18px;
+
+  border-radius: 50%;
+
+  background: var(--success);
+
+  color: white;
+
+  font-size: 11px;
+}
+
+/* -----------------------------------------
+   Divider
+----------------------------------------- */
+
+.divider {
+  border: none;
+
+  height: 1px;
+
+  background: var(--bg-card-tint);
+
+  margin: 28px 0;
+}
+
+/* -----------------------------------------
+   Description
+----------------------------------------- */
+
+.desc {
+  color: var(--blue-soft);
+
+  font-size: clamp(14px, 3.8vw, 15px);
+
+  line-height: 1.8;
+
+  margin-bottom: 32px;
+}
+
+/* -----------------------------------------
+   Information List
+----------------------------------------- */
+
+.info-list {
+  text-align: left;
+
+  color: var(--blue-soft);
+
+  font-size: clamp(14px, 3.8vw, 15px);
+
+  line-height: 1.8;
+
+  padding-left: 20px;
+
+  margin-bottom: 32px;
+}
+
+.info-list li {
+  margin-bottom: 12px;
+}
+
+.info-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* -----------------------------------------
+   Button
+----------------------------------------- */
+
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+
+  text-decoration: none;
+
+  background: var(--navy);
+  color: white;
+
+  border-radius: var(--radius-md);
+
+  padding: 16px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.button:hover {
+  background: var(--navy-hover);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 10px 24px rgba(27, 63, 139, 0.25);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--blue-mist);
+  outline-offset: 3px;
+}
+
+.button__icon {
+  font-size: 16px;
+}
+
+/* -----------------------------------------
+   Social
+----------------------------------------- */
+
+.social {
+  margin-top: 24px;
+}
+
+.social a {
+  text-decoration: none;
+
+  color: var(--navy);
+
+  font-weight: 600;
+
+  transition: color 0.25s ease;
+}
+
+.social a:hover {
+  color: var(--navy-hover);
+}
+
+/* -----------------------------------------
+   Footer
+----------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 36px;
+}
+
+.footer__line {
+  width: 40px;
+  height: 3px;
+
+  border-radius: 2px;
+
+  background: var(--bg-card-tint);
+}
+
+.footer__motto {
+  font-family: var(--font-display);
+
+  text-transform: uppercase;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  letter-spacing: 2px;
+
+  color: var(--blue-mist);
+}
+
+.footer__flags {
+  font-size: 15px;
+
+  letter-spacing: 4px;
+}
+
+.footer__copyright {
+  margin-top: 6px;
+
+  font-size: 12px;
+
+  color: var(--blue-mist);
+
+  opacity: 0.8;
+}
+
+/* -----------------------------------------
+   Responsive
+----------------------------------------- */
+
+@media (max-width: 360px) {
+  .card__inner {
+    padding: 24px 18px 30px;
+  }
+
+  .status {
+    padding: 10px 16px;
+  }
+}
+
+/* -----------------------------------------
+   Reduced Motion
+----------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .logo,
+  .button,
+  .social a {
+    transition: none;
+  }
+}
